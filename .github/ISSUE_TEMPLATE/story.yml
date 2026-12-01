@@ -1,0 +1,83 @@
+name: Story
+description: ユーザー価値を起点に、期待成果と受け入れ条件を整理するためのIssueです。
+title: "[Story] "
+type: Story
+body:
+  - type: markdown
+    attributes:
+      value: |
+        担当者は GitHub の Assignees、優先度や分類は Labels、期限は Milestone、進行管理は Projects を活用してください。
+        Epic との関係は GitHub Issue の親子関係機能で管理してください。
+        このフォームでは Story 自体の価値、スコープ、受け入れ条件を整理します。
+  - type: input
+    id: summary
+    attributes:
+      label: 概要
+      description: このStoryで実現したい価値を一文で記載してください。
+      placeholder: 例) 初回利用者がサポートなしで初期設定を完了できるようにする
+    validations:
+      required: true
+  - type: textarea
+    id: user_story
+    attributes:
+      label: ユーザーストーリー
+      description: 対象ユーザー、やりたいこと、その結果得たい価値を記載してください。
+      placeholder: |
+        As a ...
+        I want ...
+        So that ...
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・課題
+      description: なぜ今対応が必要なのか、どの課題を解決するのかを記載してください。
+      placeholder: 現在の状況、困っていること、要望が出た背景を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: expected_value
+    attributes:
+      label: 期待する価値
+      description: このStoryによって得られる業務価値、顧客価値、運用価値を記載してください。
+      placeholder: 例) 初期離脱率の低下、問い合わせ件数の削減
+    validations:
+      required: true
+  - type: textarea
+    id: in_scope
+    attributes:
+      label: スコープ
+      description: このStoryに含める対象を記載してください。
+      placeholder: 対象機能、対象画面、対象業務などを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: スコープ外
+      description: このStoryでは扱わない内容を明示してください。
+      placeholder: 誤解を避けるため、今回対象外とする内容を記載してください。
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: 受け入れ条件
+      description: このStoryを完了とみなすための条件を記載してください。
+      placeholder: |
+        - [ ] 条件1
+        - [ ] 条件2
+        - [ ] 条件3
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依存関係・制約
+      description: 前提条件、外部依存、制約事項、懸念事項を記載してください。
+      placeholder: 事前決定が必要な事項、関連システム、制約条件などを記載してください。
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考情報
+      description: 仕様書、調査メモ、モック、関連Issueなどのリンクを記載してください。
+      placeholder: 関連するURLやIssueリンクを記載してください。

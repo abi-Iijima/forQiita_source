@@ -1,0 +1,97 @@
+name: Support
+description: Epicにひもづかない問い合わせ、調査、保守、運用対応を管理するIssueです。
+title: "[Support] "
+type: Support
+body:
+  - type: markdown
+    attributes:
+      value: |
+        担当者は Assignees、緊急度や分類は Labels を活用してください。
+        このフォームは Epic に属さない個別対応を整理するために使います。
+  - type: input
+    id: summary
+    attributes:
+      label: 概要
+      description: 支援依頼や対応内容を短く記載してください。
+      placeholder: 例) 夜間同期処理の断続的な失敗を調査する
+    validations:
+      required: true
+  - type: dropdown
+    id: support_type
+    attributes:
+      label: 対応種別
+      description: この依頼に最も近い種別を選択してください。
+      options:
+        - 問い合わせ
+        - 調査
+        - 障害対応
+        - 運用作業
+        - 相談
+        - 保守作業
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 緊急度
+      description: 対応の急ぎ度合いを選択してください。
+      options:
+        - クリティカル
+        - 高
+        - 中
+        - 低
+    validations:
+      required: true
+  - type: textarea
+    id: request_details
+    attributes:
+      label: 依頼内容
+      description: 着手できるよう、依頼内容や事象を具体的に記載してください。
+      placeholder: 依頼内容、症状、期待する支援内容を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・状況
+      description: 発生経緯、現状、影響を受けている範囲などを記載してください。
+      placeholder: いつから発生しているか、誰に影響があるか、現時点の認識などを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 影響範囲
+      description: 業務、ユーザー、運用への影響を記載してください。
+      placeholder: 誰にどの程度の影響があるかを記載してください。
+  - type: textarea
+    id: expected_response
+    attributes:
+      label: 期待する対応
+      description: どのような支援や成果を求めているかを記載してください。
+      placeholder: 例) 原因調査、暫定回避策、修正案の提示、実作業対応
+    validations:
+      required: true
+  - type: textarea
+    id: done_criteria
+    attributes:
+      label: 完了条件
+      description: このSupport Issueをクローズする条件を記載してください。
+      placeholder: |
+        - [ ] 依頼への回答または対応が完了している
+        - [ ] 調査結果や実施内容が共有されている
+        - [ ] 必要に応じて後続Issueが起票されている
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 再現手順・証跡
+      description: 必要に応じて再現手順、ログ、スクリーンショット、事象の証跡を記載してください。
+      placeholder: 再現手順、ログ、画面キャプチャなどを記載してください。
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考情報
+      description: 関連するインシデント、資料、ダッシュボード、Issueなどを記載してください。
+      placeholder: 関連するURLやIssueリンクを記載してください。

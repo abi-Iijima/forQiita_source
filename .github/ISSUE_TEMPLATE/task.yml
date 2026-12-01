@@ -1,0 +1,64 @@
+name: Task
+description: Epic配下で実行する具体的な作業を管理するIssueです。
+title: "[Task] "
+type: Task
+body:
+  - type: markdown
+    attributes:
+      value: |
+        担当者は Assignees、期限は Milestone で管理してください。
+        Epic や SubTask との関係は GitHub Issue の親子関係機能で管理してください。
+        このフォームでは作業内容、完了条件、確認観点を整理します。
+  - type: input
+    id: summary
+    attributes:
+      label: 概要
+      description: このTaskの内容を短く記載してください。
+      placeholder: 例) オンボーディング進捗表示を実装する
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: 目的
+      description: このTaskで達成したいことを記載してください。
+      placeholder: Task完了時に満たすべき状態を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: work_details
+    attributes:
+      label: 作業内容
+      description: 実施する具体的な作業を記載してください。
+      placeholder: 実装、設定変更、ドキュメント更新、テスト対応などを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: done_criteria
+    attributes:
+      label: 完了条件
+      description: このTaskをクローズする条件を記載してください。
+      placeholder: |
+        - [ ] 実装が完了している
+        - [ ] 必要なテストが追加・更新されている
+        - [ ] 必要に応じてドキュメントが更新されている
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依存関係・ブロッカー
+      description: 着手前提や進行を妨げる要因を記載してください。
+      placeholder: 先行Issue、承認待ち、技術的制約などを記載してください。
+  - type: textarea
+    id: test_points
+    attributes:
+      label: 確認観点
+      description: 何を確認すべきかを記載してください。
+      placeholder: 主要な動作確認、境界値、回帰確認などを記載してください。
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考情報
+      description: 仕様、設計、関連IssueやPRなどのリンクを記載してください。
+      placeholder: 関連するURLやIssueリンクを記載してください。

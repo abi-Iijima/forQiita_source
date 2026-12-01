@@ -1,0 +1,388 @@
+name: Initial Issue Setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  create-initial-issues:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Load issue seed
+        id: load-seed
+        shell: bash
+        run: |
+          ruby <<'RUBY' >> "$GITHUB_OUTPUT"
+          require "json"
+          require "yaml"
+
+          data = YAML.load_file(".github/issue-seeds/initial-issues.yml")
+
+          puts "issue_config_json<<EOF"
+          puts JSON.generate(data)
+          puts "EOF"
+          RUBY
+
+      - name: Load issue templates
+        id: load-templates
+        shell: bash
+        run: |
+          ruby <<'RUBY' >> "$GITHUB_OUTPUT"
+          require "json"
+          require "yaml"
+
+          templates = {
+            "Epic" => YAML.load_file(".github/ISSUE_TEMPLATE/epic.yml"),
+            "Task" => YAML.load_file(".github/ISSUE_TEMPLATE/task.yml"),
+            "SubTask" => YAML.load_file(".github/ISSUE_TEMPLATE/subtask.yml")
+          }
+
+          puts "issue_templates_json<<EOF"
+          puts JSON.generate(templates)
+          puts "EOF"
+          RUBY
+
+      - name: Create issue hierarchy
+        uses: actions/github-script@v7
+        env:
+          ISSUE_CONFIG_JSON: ${{ steps.load-seed.outputs.issue_config_json }}
+          ISSUE_TEMPLATES_JSON: ${{ steps.load-templates.outputs.issue_templates_json }}
+        with:
+          github-token: ${{ secrets.WF_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const config = JSON.parse(process.env.ISSUE_CONFIG_JSON);
+            const templates = JSON.parse(process.env.ISSUE_TEMPLATES_JSON);
+            const projectConfig = config.project || {};
+            let repositoryInfo;
+            let existingLabels = new Set();
+
+            function asList(value) {
+              if (!value) return [];
+              return Array.isArray(value) ? value : [value];
+            }
+
+            function formatBulletList(items) {
+              return asList(items).map((item) => `- ${item}`).join("\n");
+            }
+
+            function formatChecklist(items) {
+              return asList(items).map((item) => `- [ ] ${item}`).join("\n");
+            }
+
+            function normalizeTemplatePrefix(templateTitle, fallbackLabel) {
+              if (typeof templateTitle === "string" && templateTitle.trim().length > 0) {
+                return templateTitle.trim();
+              }
+
+              return `[${fallbackLabel}]`;
+            }
+
+            function formatFieldValue(value) {
+              if (Array.isArray(value)) {
+                return value.map((item) => {
+                  if (typeof item === "string" && item.trim().startsWith("- [ ]")) {
+                    return item;
+                  }
+
+                  return `- ${item}`;
+                }).join("\n");
+              }
+
+              return String(value);
+            }
+
+            async function createProject() {
+              const ownerId = context.payload.repository.owner.node_id;
+              const actor = context.actor || "user";
+              const baseProjectTitle = projectConfig.title || "Tutorial Learning Project";
+              const projectTitle = `${actor}'s ${baseProjectTitle}`;
+
+              const result = await github.graphql(`
+                mutation($ownerId: ID!, $title: String!) {
+                  createProjectV2(input: {
+                    ownerId: $ownerId,
+                    title: $title
+                  }) {
+                    projectV2 {
+                      id
+                      title
+                      url
+                    }
+                  }
+                }
+              `, {
+                ownerId,
+                title: projectTitle,
+              });
+
+              return result.createProjectV2.projectV2;
+            }
+
+            async function loadRepositoryInfo() {
+              const result = await github.graphql(`
+                query($owner: String!, $repo: String!) {
+                  repository(owner: $owner, name: $repo) {
+                    id
+                  }
+                }
+              `, {
+                owner,
+                repo,
+              });
+
+              const repository = result.repository;
+
+              if (!repository) {
+                throw new Error(`Repository not found: ${owner}/${repo}`);
+              }
+              repositoryInfo = repository;
+            }
+
+            async function loadExistingLabels() {
+              const labels = await github.paginate(github.rest.issues.listLabelsForRepo, {
+                owner,
+                repo,
+                per_page: 100,
+              });
+
+              existingLabels = new Set(labels.map((label) => label.name));
+            }
+
+            async function addIssueToProject(projectId, issueNodeId) {
+              await github.graphql(`
+                mutation($projectId: ID!, $contentId: ID!) {
+                  addProjectV2ItemById(input: {
+                    projectId: $projectId,
+                    contentId: $contentId
+                  }) {
+                    item {
+                      id
+                    }
+                  }
+                }
+              `, {
+                projectId,
+                contentId: issueNodeId,
+              });
+            }
+
+            async function linkProjectToRepository(projectId, repositoryId) {
+              await github.graphql(`
+                mutation($projectId: ID!, $repositoryId: ID!) {
+                  linkProjectV2ToRepository(input: {
+                    projectId: $projectId,
+                    repositoryId: $repositoryId
+                  }) {
+                    repository {
+                      id
+                    }
+                  }
+                }
+              `, {
+                projectId,
+                repositoryId,
+              });
+            }
+
+            async function addAssigneeToIssue(issueNumber) {
+              await github.rest.issues.addAssignees({
+                owner,
+                repo,
+                issue_number: issueNumber,
+                assignees: [context.actor],
+              });
+            }
+
+            function getLabelConfig(labelName) {
+              const defaults = {
+                Epic: {
+                  color: "5319e7",
+                  description: "High-level learning objective",
+                },
+                Task: {
+                  color: "0e8a16",
+                  description: "Actionable work item",
+                },
+                SubTask: {
+                  color: "1d76db",
+                  description: "Smaller unit of work under a task",
+                },
+              };
+
+              return defaults[labelName] || {
+                color: "d4c5f9",
+                description: `Auto-created by initial issue setup for ${labelName}`,
+              };
+            }
+
+            async function ensureLabelExists(labelName) {
+              if (existingLabels.has(labelName)) {
+                return;
+              }
+
+              const labelConfig = getLabelConfig(labelName);
+
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: labelName,
+                color: labelConfig.color,
+                description: labelConfig.description,
+              });
+
+              existingLabels.add(labelName);
+            }
+
+            async function addLabelToIssue(issueNumber, labelName) {
+              await ensureLabelExists(labelName);
+              await github.rest.issues.addLabels({
+                owner,
+                repo,
+                issue_number: issueNumber,
+                labels: [labelName],
+              });
+            }
+
+            async function addSubIssueRelationship(parentIssueId, childIssueId) {
+              await github.graphql(`
+                mutation($issueId: ID!, $subIssueId: ID!) {
+                  addSubIssue(input: {
+                    issueId: $issueId,
+                    subIssueId: $subIssueId
+                  }) {
+                    issue {
+                      id
+                    }
+                    subIssue {
+                      id
+                    }
+                  }
+                }
+              `, {
+                issueId: parentIssueId,
+                subIssueId: childIssueId,
+              });
+            }
+
+            function buildBody(node) {
+              const template = templates[node.label];
+
+              if (!template) {
+                throw new Error(`Issue template not found for label: ${node.label}`);
+              }
+
+              const lines = [];
+
+              for (const field of template.body || []) {
+                if (field.type === "markdown") {
+                  const value = field.attributes?.value?.trim();
+                  if (value) {
+                    lines.push(value);
+                    lines.push("");
+                  }
+                  continue;
+                }
+
+                const fieldId = field.id;
+                const fieldLabel = field.attributes?.label || fieldId;
+                const fieldValue = node[fieldId];
+
+                if (fieldValue === undefined || fieldValue === null) {
+                  continue;
+                }
+
+                if (Array.isArray(fieldValue) && fieldValue.length === 0) {
+                  continue;
+                }
+
+                lines.push(`## ${fieldLabel}`);
+
+                if (fieldId === "completion_criteria" || fieldId === "done_criteria") {
+                  lines.push(formatChecklist(fieldValue));
+                } else if (Array.isArray(fieldValue)) {
+                  lines.push(formatBulletList(fieldValue));
+                } else {
+                  lines.push(formatFieldValue(fieldValue));
+                }
+
+                lines.push("");
+              }
+
+              return lines.join("\n").trim();
+            }
+
+            async function createIssue(node, projectId, parentIssueId = null) {
+              if (!node.label) {
+                throw new Error(`Issue label is required for "${node.title}".`);
+              }
+
+              const template = templates[node.label];
+              const prefix = normalizeTemplatePrefix(template?.title, node.label);
+
+              const created = await github.graphql(`
+                mutation(
+                  $repositoryId: ID!,
+                  $title: String!,
+                  $body: String!
+                ) {
+                  createIssue(input: {
+                    repositoryId: $repositoryId,
+                    title: $title,
+                    body: $body
+                  }) {
+                    issue {
+                      id
+                      number
+                      title
+                    }
+                  }
+                }
+              `, {
+                repositoryId: repositoryInfo.id,
+                title: `${prefix} ${node.title}`,
+                body: buildBody(node),
+              });
+
+              const issue = created.createIssue.issue;
+
+              await addAssigneeToIssue(issue.number);
+              await addLabelToIssue(issue.number, node.label);
+              await addIssueToProject(projectId, issue.id);
+
+              if (parentIssueId) {
+                await addSubIssueRelationship(parentIssueId, issue.id);
+              }
+
+              const childIssues = [];
+
+              for (const child of node.children || []) {
+                const childIssue = await createIssue(child, projectId, issue.id);
+                childIssues.push(childIssue);
+              }
+
+              return {
+                number: issue.number,
+                nodeId: issue.id,
+                label: node.label,
+                title: issue.title,
+              };
+            }
+
+            await loadRepositoryInfo();
+            await loadExistingLabels();
+            const project = await createProject();
+            await linkProjectToRepository(project.id, repositoryInfo.id);
+
+            for (const epic of config.issues || []) {
+              await createIssue(epic, project.id);
+            }
+
+            console.log(`Initial issue hierarchy created successfully. Project: ${project.title} (${project.url})`);

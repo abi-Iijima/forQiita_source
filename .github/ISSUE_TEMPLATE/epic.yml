@@ -1,0 +1,78 @@
+name: Epic
+description: Storyを実現するための大きな作業まとまりを管理するIssueです。
+title: "[Epic] "
+type: Epic
+body:
+  - type: markdown
+    attributes:
+      value: |
+        担当者は Assignees、期限は Milestone、分類や進捗把握は Labels や Projects を活用してください。
+        Story や Task との関係は GitHub Issue の親子関係機能で管理してください。
+        このフォームでは Epic の目的、スコープ、完了条件を整理します。
+  - type: input
+    id: summary
+    attributes:
+      label: 概要
+      description: Epicを端的に表す名前を記載してください。
+      placeholder: 例) 初回アカウント設定フローの改善
+    validations:
+      required: true
+  - type: textarea
+    id: objective
+    attributes:
+      label: 目的・ゴール
+      description: このEpicで達成したい成果を記載してください。
+      placeholder: Epic完了時に実現されているべき状態を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+      description: このEpicを理解するために必要な背景を記載してください。
+      placeholder: なぜこのEpicが必要なのか、前提となる状況を記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: スコープ
+      description: このEpicに含める範囲を記載してください。
+      placeholder: 対象機能、主要作業、成果物などを記載してください。
+    validations:
+      required: true
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: スコープ外
+      description: このEpicに含めない内容を明記してください。
+      placeholder: このEpicの境界を明確にするため、対象外を記載してください。
+  - type: textarea
+    id: completion_criteria
+    attributes:
+      label: 完了条件
+      description: このEpicをクローズできる条件を記載してください。
+      placeholder: |
+        - [ ] 条件1
+        - [ ] 条件2
+        - [ ] 条件3
+    validations:
+      required: true
+  - type: textarea
+    id: risks
+    attributes:
+      label: リスク・懸念
+      description: 不確実性、リスク、トレードオフ、未確定事項を記載してください。
+      placeholder: 既知の懸念や確認が必要な点を記載してください。
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 依存関係
+      description: 他チーム、他Issue、外部システムなどの依存関係を記載してください。
+      placeholder: 例) #210 のAPI仕様確定待ち
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考情報
+      description: 設計、仕様、関連Issueなどのリンクを記載してください。
+      placeholder: 関連するURLやIssueリンクを記載してください。

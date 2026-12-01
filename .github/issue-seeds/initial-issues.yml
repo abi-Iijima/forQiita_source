@@ -1,0 +1,1368 @@
+project:
+  title: Tutorial Learning Project
+
+issues:
+  - label: Epic
+    title: Linuxについて
+    summary: Linux の基本概念から日常操作までを理解するための学習エピック
+    objective: Linux の基本構造、主要コマンド、権限管理、プロセス管理、ネットワークやサービス管理の基礎を理解する。
+    background: サーバー、クラウド、コンテナの学習を進めるうえで Linux の基礎知識が土台になる。
+    scope:
+      - Linux の基本概念を理解する
+      - 基本的なファイル操作やコマンド操作を学ぶ
+      - 権限、プロセス、サービス管理の基礎を学ぶ
+      - ネットワーク関連の基本操作を学ぶ
+    out_of_scope:
+      - カーネル内部実装の詳細
+      - 高度なチューニングや本格的な運用設計
+    completion_criteria:
+      - Linux の基本構造を説明できる
+      - 日常的な基本コマンドの用途を説明できる
+      - 権限、プロセス、サービス管理の基本を説明できる
+      - ネットワーク関連の基本確認を説明できる
+    children:
+      - label: Task
+        title: Linuxの基本概念を学ぶ
+        summary: Linux の構造と基本的な考え方を理解する
+        objective: Linux の役割、ディレクトリ構造、シェルの位置づけを説明できるようにする。
+        work_details:
+          - Linux の役割を学ぶ
+          - ディレクトリ構造の基本を学ぶ
+          - シェルの役割を学ぶ
+        done_criteria:
+          - Linux の役割を説明できる
+          - 主要ディレクトリの役割を説明できる
+          - シェルの役割を説明できる
+        dependencies:
+          - Epic: Linuxについて
+        test_points:
+          - Linux の全体像を文章で整理できる
+        children:
+          - label: SubTask
+            title: Linuxの役割について学ぶ
+            summary: Linux の位置づけを理解する
+            action: Linux を使っている環境例を 3 つ挙げたうえで、OS として Linux がファイル管理、ユーザー管理、プロセス管理を担うことを整理する。
+            done_criteria:
+              - Linux の役割を説明できる
+              - 利用場面を説明できる
+            verification:
+              - Linux が使われる場面を 3 つ書き出して説明する
+          - label: SubTask
+            title: ディレクトリ構造について学ぶ
+            summary: Linux のディレクトリ構造を理解する
+            action: pwd で現在地を確認しながら /、/home、/etc、/var、/usr を順に見て、各ディレクトリに置かれる代表的なファイルや役割をメモする。
+            done_criteria:
+              - 主要ディレクトリの役割を説明できる
+              - ファイル配置の基本方針を説明できる
+            verification:
+              - 主要ディレクトリごとの用途を 1 行ずつ表にして説明する
+          - label: SubTask
+            title: シェルについて学ぶ
+            summary: シェルの役割を理解する
+            action: ターミナルを開いて簡単なコマンドを 2 つ以上実行し、シェルが入力を受けてコマンドを実行する流れを整理する。
+            done_criteria:
+              - シェルの役割を説明できる
+              - CLI 操作の基本を説明できる
+            verification:
+              - ターミナルでコマンドを実行する流れを自分の言葉で説明する
+      - label: Task
+        title: Windows PCでLinux学習環境を構築する
+        summary: Windows PC 上で Linux を学ぶための実行環境を整える
+        objective: Windows Terminal、WSL、Linux ディストリビューションを準備し、基本コマンドを実行できる状態を作る。
+        work_details:
+          - Windows Terminal を導入する
+          - WSL を有効化する
+          - Linux ディストリビューションを導入する
+          - Linux コマンドで動作確認する
+        done_criteria:
+          - Windows PC で Linux ターミナルを起動できる
+          - WSL 上で Linux コマンドを実行できる
+          - 学習に使う Linux 環境の確認結果を残せる
+        dependencies:
+          - Epic: Linuxについて
+        test_points:
+          - Windows から Linux 環境へ入る手順を説明できる
+        children:
+          - label: SubTask
+            title: WSLを有効化する
+            summary: Windows 上で Linux を動かす機能を有効にする
+            action: WSL の有効化手順を実施し、必要な再起動後に WSL の状態確認コマンドを実行する。
+            done_criteria:
+              - WSL を有効化できる
+              - WSL の状態確認ができる
+            verification:
+              - 状態確認コマンドの結果を記録する
+          - label: SubTask
+            title: Linuxディストリビューションをインストールする
+            summary: 学習用の Linux 環境を導入する
+            action: Ubuntu などの Linux ディストリビューションを導入し、初回起動とユーザー作成を完了する。
+            done_criteria:
+              - Linux ディストリビューションを起動できる
+              - 初回セットアップを完了できる
+            verification:
+              - 初回起動後にログインできることを確認する
+          - label: SubTask
+            title: Linuxコマンドの動作確認を行う
+            summary: Linux 学習環境が使えることを確認する
+            action: pwd、ls、cd などの基本コマンドを実行し、学習に使える状態になっているか確認する。
+            done_criteria:
+              - 基本コマンドを実行できる
+              - コマンド結果を確認できる
+            verification:
+              - 実行したコマンドと結果を 3 つ以上記録する
+      - label: Task
+        title: Linuxの基本コマンドを学ぶ
+        summary: 日常的に使う Linux の基本コマンドを理解する
+        objective: ファイル操作、内容確認、検索などの基本コマンドの用途を説明し、まずは迷わず使い分けられるようにする。
+        work_details:
+          - ファイル操作コマンドを学ぶ
+          - ファイル内容確認コマンドを学ぶ
+          - 検索コマンドを学ぶ
+        done_criteria:
+          - ファイル操作コマンドの用途を説明できる
+          - 内容確認コマンドの用途を説明できる
+          - 検索コマンドの用途を説明できる
+        dependencies:
+          - Linuxの基本概念を学ぶ
+        test_points:
+          - 基本コマンドを用途別に整理できる
+        children:
+          - label: SubTask
+            title: lsとcdとpwdについて学ぶ
+            summary: ディレクトリ移動と一覧確認の基本を理解する
+            action: pwd で現在地を確認し、ls で一覧を見て、cd で別ディレクトリへ移動し、再度 pwd と ls で変化を確認する一連の操作を行う。
+            done_criteria:
+              - ls の用途を説明できる
+              - cd の用途を説明できる
+              - pwd の用途を説明できる
+            verification:
+              - 現在地確認から移動後確認までの操作手順を順番に説明する
+          - label: SubTask
+            title: cpとmvとrmについて学ぶ
+            summary: ファイル操作の基本を理解する
+            action: 練習用ファイルを 1 つ作成し、cp で複製、mv で移動または改名、rm で削除する流れを試して違いを整理する。
+            done_criteria:
+              - cp の用途を説明できる
+              - mv の用途を説明できる
+              - rm の用途と注意点を説明できる
+            verification:
+              - ファイルの複製、移動、削除をどう使い分けるか例付きで説明する
+          - label: SubTask
+            title: catとlessについて学ぶ
+            summary: ファイル内容確認の基本を理解する
+            action: 複数行のテキストファイルを用意し、cat で一括表示し、less でスクロールしながら確認して違いを整理する。
+            done_criteria:
+              - cat の用途を説明できる
+              - less の用途を説明できる
+            verification:
+              - cat と less をどちらの場面で使うか具体例付きで説明する
+          - label: SubTask
+            title: viについて学ぶ
+            summary: ファイル編集の基本を理解する
+            action: vi で練習用ファイルを開き、挿入、保存、終了の基本操作を一通り試して操作の流れを整理する。
+            done_criteria:
+              - vi の用途を説明できる
+            verification:
+              - vi で開く、編集する、保存する、終了する手順を説明する
+          - label: SubTask
+            title: grepとfindについて学ぶ
+            summary: 検索コマンドの基本を理解する
+            action: 練習用ディレクトリを作り、find でファイル名検索を行い、grep でファイル内容の文字列検索を行って違いを整理する。
+            done_criteria:
+              - grep の用途を説明できる
+              - find の用途を説明できる
+            verification:
+              - grep と find の使い分けを具体的な検索例で説明する
+      - label: Task
+        title: Linuxの権限とプロセス管理を学ぶ
+        summary: 権限管理とプロセス管理の基本を理解する
+        objective: 所有者、権限、sudo、プロセス確認や終了の基本を説明できるようにする。
+        work_details:
+          - 権限と所有者の基本を学ぶ
+          - sudo の役割を学ぶ
+          - プロセス管理の基本を学ぶ
+        done_criteria:
+          - 権限と所有者を説明できる
+          - sudo の役割を説明できる
+          - プロセス管理の基本を説明できる
+        dependencies:
+          - Linuxの基本コマンドを学ぶ
+        test_points:
+          - 管理操作の基本的な考え方を整理できる
+        children:
+          - label: SubTask
+            title: sudoについて学ぶ
+            summary: sudo の役割を理解する
+            action: sudo が必要なコマンド例と不要なコマンド例を調べ、管理者権限で実行する意味と注意点を整理する。
+            done_criteria:
+              - sudo の用途を説明できる
+              - 利用時の注意点を説明できる
+            verification:
+              - sudo を使う場面と使わない場面を 1 つずつ説明する
+          - label: SubTask
+            title: psとtopについて学ぶ
+            summary: プロセス確認の基本を理解する
+            action: ps で現在のプロセス一覧を確認し、top でリアルタイム表示を見て、表示される情報の違いを整理する。
+            done_criteria:
+              - ps の用途を説明できる
+              - top の用途を説明できる
+            verification:
+              - ps と top で何を確認できるか比較して説明する
+          - label: SubTask
+            title: killについて学ぶ
+            summary: プロセス終了の基本を理解する
+            action: kill コマンドがどういう場面で使われるかを調べ、プロセス ID を指定して終了させる流れとシグナルの基本を整理する。
+            done_criteria:
+              - kill の用途を説明できる
+              - プロセス終了の基本を説明できる
+            verification:
+              - 正常終了と強制終了の違いを含めて説明する
+      - label: Task
+        title: Linuxのネットワークとサービス管理を学ぶ
+        summary: ネットワーク確認とサービス管理の基本を理解する
+        objective: ネットワーク関連コマンドと systemd ベースのサービス管理の基本を入門レベルで説明できるようにする。
+        work_details:
+          - IP やポート確認の基本を学ぶ
+          - 通信確認コマンドを学ぶ
+          - systemctl によるサービス管理を学ぶ
+        done_criteria:
+          - ネットワーク確認コマンドの用途を説明できる
+          - 通信確認の基本を説明できる
+          - サービス管理の基本を説明できる
+        dependencies:
+          - Linuxの基本コマンドを学ぶ
+          - Linuxの権限とプロセス管理を学ぶ
+        test_points:
+          - 基本的な障害切り分けの入口を説明できる
+        children:
+          - label: SubTask
+            title: ipとssについて学ぶ
+            summary: ネットワーク状態確認の基本を理解する
+            action: ip でネットワーク情報を確認し、ss で待受ポートや接続状態を確認して、どの情報が取れるかを整理する。
+            done_criteria:
+              - ip の用途を説明できる
+              - ss の用途を説明できる
+            verification:
+              - IP 確認と待受ポート確認の手順を順番に説明する
+          - label: SubTask
+            title: pingとcurlについて学ぶ
+            summary: 通信確認コマンドの基本を理解する
+            action: ping で疎通確認を行い、curl で HTTP レスポンスを確認して、確認対象の違いを整理する。
+            done_criteria:
+              - ping の用途を説明できる
+              - curl の用途を説明できる
+            verification:
+              - ping と curl をどう使い分けるか具体例で説明する
+          - label: SubTask
+            title: systemctlについて学ぶ
+            summary: サービス管理の基本を理解する
+            action: systemctl status の出力例を確認し、起動、停止、再起動、状態確認の各操作が何をするかを整理する。
+            done_criteria:
+              - systemctl の用途を説明できる
+              - サービス管理の基本操作を説明できる
+            verification:
+              - サービス状態確認から再起動までの流れを説明する
+  - label: Epic
+    title: GitHubについて
+    summary: GitHub を使った基本的な開発の流れを理解するための学習エピック
+    objective: GitHub の基本概念と基本操作を理解し、配属後の開発作業で最低限困らない状態を目指す。
+    background: ソースコード管理やレビューの多くは GitHub 上で行われるため、早い段階で基本を理解しておく必要がある。
+    scope:
+      - GitHub の基本概念を理解する
+      - ブランチ運用と Pull Request の基本的な流れを理解する
+      - Actions や Projects など周辺機能の役割を理解する
+    out_of_scope:
+      - GitHub Enterprise の詳細な管理機能
+      - 高度な自動化や組織運用の設計
+    completion_criteria:
+      - GitHub の主要機能を説明できる
+      - 基本的な開発フローを一通りたどれる
+    risks:
+      - Git と GitHub の役割を混同する可能性がある
+    dependencies:
+      - Git の基本コマンドを使えること
+    children:
+      - label: Task
+        title: GitHubの基本概念を学ぶ
+        summary: GitHub を構成する主要な概念を理解する
+        objective: repository、branch、commit、issue、pull request の役割を説明できるようにする。
+        work_details:
+          - GitHub の主要な用語と役割を整理する
+          - Git のローカル操作と GitHub のリモート機能の違いを整理する
+        done_criteria:
+          - repository と branch を説明できる
+          - issue と pull request の役割を説明できる
+          - commit の位置づけを説明できる
+        dependencies:
+          - Epic: GitHubについて
+        test_points:
+          - 各概念を図や文章で整理できる
+        children:
+          - label: SubTask
+            title: repositoryについて学ぶ
+            summary: repository の役割を理解する
+            action: 実際の GitHub repository 画面を開き、Code、Issues、Pull requests などのタブを見ながら repository が管理単位であることを整理する。
+            done_criteria:
+              - repository の目的を説明できる
+              - repository に含まれる代表要素を説明できる
+            verification:
+              - repository 画面で見える要素を 3 つ挙げて役割を説明する
+          - label: SubTask
+            title: branchについて学ぶ
+            summary: branch の役割を理解する
+            action: main branch と feature branch の例を図にしながら、変更を分離して作業する流れを整理する。
+            done_criteria:
+              - branch の使いどころを説明できる
+              - branch を使う理由を説明できる
+            verification:
+              - main と feature branch の違いを図または文章で説明する
+          - label: SubTask
+            title: commitについて学ぶ
+            summary: commit の役割を理解する
+            action: commit 履歴の画面例を見て、1 回の commit がどの程度の変更単位になるかを整理する。
+            done_criteria:
+              - commit の役割を説明できる
+              - commit が履歴管理で果たす役割を説明できる
+            verification:
+              - 良い commit 単位のイメージを 1 例挙げて説明する
+          - label: SubTask
+            title: issueについて学ぶ
+            summary: issue の役割を理解する
+            action: issue 一覧と個別 issue の画面例を見て、タイトル、説明、担当者、ラベルが何のために使われるか整理する。
+            done_criteria:
+              - issue の用途を説明できる
+              - issue を使う場面を説明できる
+            verification:
+              - issue を作る場面を 2 つ挙げて説明する
+          - label: SubTask
+            title: pull requestについて学ぶ
+            summary: pull request の役割を理解する
+            action: pull request の画面例を見て、差分、説明、レビュー依頼、マージの流れを確認し役割を整理する。
+            done_criteria:
+              - pull request の役割を説明できる
+              - review の入口としての意味を説明できる
+            verification:
+              - issue から branch、pull request、merge までの流れを説明する
+      - label: Task
+        title: Windows PCでGitHub学習環境を構築する
+        summary: Windows PC で GitHub を使った学習を始めるための環境を整える
+        objective: Git for Windows、VS Code、Git 初期設定、GitHub 接続確認を行い、ローカル変更を GitHub に反映できる状態を作る。
+        work_details:
+          - Git for Windows を導入する
+          - VS Code を導入する
+          - Git の初期設定を行う
+          - GitHub への接続確認を行う
+        done_criteria:
+          - Windows PC で Git コマンドを実行できる
+          - エディタでファイル編集できる
+          - GitHub に接続できる
+        dependencies:
+          - Epic: GitHubについて
+        test_points:
+          - ローカルから GitHub へ接続する流れを説明できる
+        children:
+          - label: SubTask
+            title: Git for Windowsをインストールする
+            summary: Windows で Git を使えるようにする
+            action: Git for Windows をインストールし、PowerShell または Git Bash で git version を実行して動作確認する。
+            done_criteria:
+              - Git をインストールできる
+              - Git のバージョンを確認できる
+            verification:
+              - git version の結果を記録する
+          - label: SubTask
+            title: VS Codeをインストールする
+            summary: 学習に使うエディタを準備する
+            action: VS Code をインストールし、任意のフォルダを開いてファイル編集と保存ができることを確認する。
+            done_criteria:
+              - VS Code を起動できる
+              - ファイル編集と保存ができる
+            verification:
+              - テキストファイルを作成して保存できたことを確認する
+          - label: SubTask
+            title: Gitの初期設定を行う
+            summary: Git 利用前の基本設定を行う
+            action: user.name と user.email を設定し、git config で設定内容を確認する。
+            done_criteria:
+              - Git のユーザー名を設定できる
+              - Git のメールアドレスを設定できる
+            verification:
+              - git config の結果を記録する
+          - label: SubTask
+            title: GitHubへの接続確認を行う
+            summary: ローカル環境から GitHub へ接続できることを確認する
+            action: GitHub にログインし、利用する認証方法を設定したうえで clone または push のための接続確認を行う。
+            done_criteria:
+              - GitHub に認証できる
+              - 接続確認を完了できる
+            verification:
+              - 接続確認に使った方法と結果を記録する
+      - label: Task
+        title: GitHubの基本操作を学ぶ
+        summary: GitHub を使った基本的な開発操作を学ぶ
+        objective: branch 作成、commit、push、pull request 作成までの基本操作を手順に沿って実施できるようにする。
+        work_details:
+          - feature branch を作成する
+          - 変更を commit、push する
+          - pull request を作成する
+        done_criteria:
+          - branch 作成から push まで実施できる
+          - commit の基本操作を実施できる
+          - pull request を作成できる
+        dependencies:
+          - GitHubの基本概念を学ぶ
+        test_points:
+          - ローカル変更から pull request 作成まで再現できる
+        children:
+          - label: SubTask
+            title: featureブランチを作成する
+            summary: feature branch を作成する
+            action: main から feature branch を作成し、ブランチ名を確認して作業ブランチへ切り替えるところまで実施する。
+            done_criteria:
+              - feature branch を作成できる
+              - 作成した branch に切り替えられる
+            verification:
+              - branch 一覧と現在の branch 名を確認して記録する
+          - label: SubTask
+            title: commitを行う
+            summary: commit を実施する
+            action: 練習用の小さな変更を 1 つ加え、stage したうえで変更内容が分かる commit message を付けて commit する。
+            done_criteria:
+              - commit を作成できる
+              - commit message を付けられる
+            verification:
+              - git log などで直前の commit message を確認する
+          - label: SubTask
+            title: pushを行う
+            summary: push を実施する
+            action: ローカルで作成した commit を remote へ push し、GitHub の branch 画面に反映されることを確認する。
+            done_criteria:
+              - remote に push できる
+              - GitHub 上で反映を確認できる
+            verification:
+              - GitHub 上で push した commit が見えることを確認する
+          - label: SubTask
+            title: pull requestを作成する
+            summary: pull request を作成する
+            action: push 済み branch から pull request を作成し、タイトルと説明に変更目的と確認ポイントを記載する。
+            done_criteria:
+              - pull request を作成できる
+              - 変更内容を適切に説明できる
+            verification:
+              - pull request 画面で差分、説明、マージ先 branch を確認する
+      - label: Task
+        title: GitHubの共同開発フローを学ぶ
+        summary: チーム開発で使う GitHub の基本的な流れを理解する
+        objective: レビュー、マージ、コンフリクト対応の基本を、最初の現場で困らない粒度で説明できるようにする。
+        work_details:
+          - レビューの流れを学ぶ
+          - マージ方法を学ぶ
+          - コンフリクト対応の基本を学ぶ
+        done_criteria:
+          - レビューからマージまでの流れを説明できる
+          - merge 方法の違いを説明できる
+          - コンフリクト対応の基本を説明できる
+        dependencies:
+          - GitHubの基本操作を学ぶ
+        test_points:
+          - チーム開発の流れを一連で説明できる
+        children:
+          - label: SubTask
+            title: code reviewの流れを学ぶ
+            summary: code review の基本フローを理解する
+            action: review comment の例を見ながら、レビュー依頼、指摘確認、修正、再確認の流れを時系列で整理する。
+            done_criteria:
+              - review の流れを説明できる
+              - comment 対応の基本を説明できる
+            verification:
+              - レビューの流れを 4 ステップ以上で説明する
+          - label: SubTask
+            title: merge方法について学ぶ
+            summary: merge 方法の違いを理解する
+            action: merge commit、squash、rebase の 3 つについて履歴の残り方と使いどころを比較表に整理する。
+            done_criteria:
+              - 主要な merge 方法を説明できる
+              - 基本的な使い分けを説明できる
+            verification:
+              - 3 つの merge 方法の違いを比較して説明する
+          - label: SubTask
+            title: conflict対応の基本を学ぶ
+            summary: conflict 対応の基本を理解する
+            action: conflict の例を調べ、同じ行を複数 branch で編集したときに何が起きるかと解消の流れを整理する。
+            done_criteria:
+              - conflict が起きる理由を説明できる
+              - 基本的な解消手順を説明できる
+            verification:
+              - conflict 発生から解消までの手順を順番に説明する
+      - label: Task
+        title: GitHubの周辺機能を学ぶ
+        summary: GitHub Actions、Projects、Discussions などの周辺機能を概要レベルで理解する
+        objective: 開発フローを支える GitHub の周辺機能について、役割を把握する。
+        work_details:
+          - Actions の役割を学ぶ
+          - Projects の役割を学ぶ
+          - Discussions や Wiki の用途を学ぶ
+        done_criteria:
+          - Actions の基本用途を説明できる
+          - Projects の用途を説明できる
+          - Discussions や Wiki の用途を説明できる
+        dependencies:
+          - GitHubの基本概念を学ぶ
+        test_points:
+          - チーム開発でどの機能を使うか整理できる
+        children:
+          - label: SubTask
+            title: GitHub Actionsの概要を学ぶ
+            summary: GitHub Actions の役割を理解する
+            action: workflow ファイルを 1 つ開き、トリガー、job、step を確認しながら GitHub Actions がどこを自動化するか整理する。
+            done_criteria:
+              - workflow の役割を説明できる
+              - Actions の代表的な用途を説明できる
+            verification:
+              - Actions を使う場面を 2 つ挙げて説明する
+          - label: SubTask
+            title: GitHub Projectsについて学ぶ
+            summary: Projects の役割を理解する
+            action: GitHub Projects のボード例を見て、To do、In progress、Done のような列で進捗管理する流れを整理する。
+            done_criteria:
+              - Projects の用途を説明できる
+              - issue 管理との関係を説明できる
+            verification:
+              - issue と Projects をどう組み合わせるか説明する
+          - label: SubTask
+            title: Discussionsの用途を学ぶ
+            summary: Discussions の役割を理解する
+            action: Discussions の一覧例を見て、質問、共有、相談のような用途でどう使うかを整理する。
+            done_criteria:
+              - Discussions の用途を説明できる
+              - issue との違いを説明できる
+            verification:
+              - issue ではなく Discussions を使う場面を 1 つ説明する
+          - label: SubTask
+            title: Wikiの用途を学ぶ
+            summary: Wiki の役割を理解する
+            action: Wiki のページ例を見て、手順書やルールを蓄積する使い方を整理する。
+            done_criteria:
+              - Wiki の用途を説明できる
+              - ドキュメント管理での使い方を説明できる
+            verification:
+              - Wiki に向く情報を 2 つ挙げて説明する
+
+  - label: Epic
+    title: AWSについて
+    summary: AWS の主要サービスとクラウドの基本を理解するための学習エピック
+    objective: AWS の基礎と代表的なサービスを学び、よく出てくる構成要素を説明できる状態を目指す。
+    background: クラウド環境を使う現場は多く、AWS の基本用語と主要サービスを知っているだけでも理解の助けになる。
+    scope:
+      - AWS の基本概念を理解する
+      - 主要サービスの役割を理解する
+      - セキュリティと運用の初歩を理解する
+    out_of_scope:
+      - 各サービスの詳細設定
+      - 高度な本番運用設計
+    completion_criteria:
+      - AWS の代表的なサービスを説明できる
+      - 基本的なシステム構成のイメージを説明できる
+      - セキュリティと監視の基本を説明できる
+    risks:
+      - サービス数が多く、全体像を見失う可能性がある
+    dependencies:
+      - ネットワークとサーバーの基礎知識
+    children:
+      - label: Task
+        title: AWSの基本概念を学ぶ
+        summary: AWS のクラウド基礎と責任分界を理解する
+        objective: クラウドの利点、リージョン、AZ、責任共有モデルを基本レベルで説明できるようにする。
+        work_details:
+          - クラウドの基本的な考え方を学ぶ
+          - AWS のグローバルインフラを学ぶ
+          - 責任共有モデルを整理する
+        done_criteria:
+          - クラウドの基本的な考え方を説明できる
+          - リージョンと AZ を説明できる
+          - 責任共有モデルを説明できる
+        dependencies:
+          - Epic: AWSについて
+        test_points:
+          - オンプレミスとの違いを説明できる
+        children:
+          - label: SubTask
+            title: クラウドの基本的な考え方を学ぶ
+            summary: クラウドの特徴を理解する
+            action: オンプレミスとクラウドを比較し、初期費用、拡張性、運用負荷の観点で違いを整理する。
+            done_criteria:
+              - クラウドの利点を説明できる
+              - オンプレミスとの違いを説明できる
+            verification:
+              - クラウド利用のメリットを 3 つ挙げて説明する
+          - label: SubTask
+            title: リージョンについて学ぶ
+            summary: リージョンの役割を理解する
+            action: AWS のリージョン一覧を確認し、地域ごとに分かれている理由と選択観点を整理する。
+            done_criteria:
+              - リージョンの意味を説明できる
+              - リージョン選択の観点を説明できる
+            verification:
+              - リージョンを選ぶときの観点を 2 つ以上説明する
+          - label: SubTask
+            title: AZについて学ぶ
+            summary: アベイラビリティゾーンの役割を理解する
+            action: 1 つのリージョンに複数の AZ がある構成例を見て、可用性向上の考え方を整理する。
+            done_criteria:
+              - AZ の役割を説明できる
+              - 可用性との関係を説明できる
+            verification:
+              - 複数 AZ を使う理由を説明する
+          - label: SubTask
+            title: 責任共有モデルについて学ぶ
+            summary: 責任共有モデルを理解する
+            action: 責任共有モデルの図を見て、AWS 側と利用者側の責任を表に分けて整理する。
+            done_criteria:
+              - AWS 側の責任を説明できる
+              - 利用者側の責任を説明できる
+            verification:
+              - 3 つ以上の項目を例に責任分界を説明する
+      - label: Task
+        title: Windows PCでAWS学習環境を構築する
+        summary: Windows PC で AWS を学ぶためのローカル環境を整える
+        objective: IAM ユーザ作成済みを前提に、AWS コンソール利用、AWS CLI 導入、認証設定、接続確認を行う。
+        work_details:
+          - AWS コンソールへログインする
+          - AWS CLI を導入する
+          - CLI の認証設定を行う
+          - CLI で接続確認する
+        done_criteria:
+          - Windows PC で AWS コンソールにログインできる
+          - AWS CLI を実行できる
+          - CLI で AWS へ接続確認できる
+        dependencies:
+          - Epic: AWSについて
+        test_points:
+          - コンソールと CLI の両方で AWS に入る手順を説明できる
+        children:
+          - label: SubTask
+            title: AWSマネジメントコンソールにログインする
+            summary: AWS 利用開始前のログイン確認を行う
+            action: 作成済みの IAM ユーザ情報を使って AWS マネジメントコンソールにログインし、ホーム画面を確認する。
+            done_criteria:
+              - コンソールにログインできる
+              - ログイン後の画面を確認できる
+            verification:
+              - ログイン後のアカウント表示を確認して記録する
+      - label: Task
+        title: AWSのコンピュートとストレージを学ぶ
+        summary: EC2、Lambda、S3、EBS などの基本サービスを理解する
+        objective: コンピュートとストレージ系の代表サービスの違いと用途を、まずは大まかに説明できるようにする。
+        work_details:
+          - EC2 と Lambda の違いを学ぶ
+          - S3 と EBS の用途を学ぶ
+        done_criteria:
+          - EC2 と Lambda の使い分けを説明できる
+          - S3 と EBS の使い分けを説明できる
+        dependencies:
+          - AWSの基本概念を学ぶ
+        test_points:
+          - ワークロードに応じた基本選定を説明できる
+        children:
+          - label: SubTask
+            title: EC2について学ぶ
+            summary: EC2 の役割を理解する
+            action: EC2 の概要ページや構成図を見て、仮想サーバーとして何ができるかと代表的な利用場面を整理する。
+            done_criteria:
+              - EC2 の用途を説明できる
+              - EC2 の基本的な位置づけを説明できる
+            verification:
+              - EC2 を使うシステム例を 1 つ説明する
+          - label: SubTask
+            title: Lambdaについて学ぶ
+            summary: Lambda の役割を理解する
+            action: Lambda の実行イメージを確認し、サーバーを意識せず関数実行する特徴と利用シーンを整理する。
+            done_criteria:
+              - Lambda の用途を説明できる
+              - EC2 との違いを説明できる
+            verification:
+              - Lambda が向く処理を 1 つ説明する
+          - label: SubTask
+            title: S3について学ぶ
+            summary: S3 の役割を理解する
+            action: S3 バケットに保存されるデータ例を見て、ファイル保管や静的配信での使い方を整理する。
+            done_criteria:
+              - S3 の用途を説明できる
+              - S3 が向く場面を説明できる
+            verification:
+              - S3 を使うケースを 2 つ挙げて説明する
+          - label: SubTask
+            title: EBSについて学ぶ
+            summary: EBS の役割を理解する
+            action: EBS が EC2 に接続されるイメージを確認し、ディスクとして使う場面を整理する。
+            done_criteria:
+              - EBS の用途を説明できる
+              - EBS が向く場面を説明できる
+            verification:
+              - S3 と EBS の違いを踏まえて使い分けを説明する
+      - label: Task
+        title: AWSのデータベースとネットワークを学ぶ
+        summary: RDS、DynamoDB、VPC などの基盤サービスを理解する
+        objective: データベースとネットワークに関する代表サービスの役割を入門レベルで説明できるようにする。
+        work_details:
+          - RDS と DynamoDB の違いを学ぶ
+          - VPC の基本を学ぶ
+          - サブネットやセキュリティグループの役割を学ぶ
+        done_criteria:
+          - RDS と DynamoDB の違いを説明できる
+          - VPC の基本構成を説明できる
+          - セキュリティグループの役割を説明できる
+        dependencies:
+          - AWSの基本概念を学ぶ
+        test_points:
+          - 簡単な Web システム構成を説明できる
+        children:
+          - label: SubTask
+            title: RDSについて学ぶ
+            summary: RDS の役割を理解する
+            action: RDS の利用イメージを確認し、バックアップや運用の一部を AWS が担う点を整理する。
+            done_criteria:
+              - RDS の用途を説明できる
+              - 利用場面を説明できる
+            verification:
+              - RDS を使う構成例を 1 つ説明する
+          - label: SubTask
+            title: DynamoDBについて学ぶ
+            summary: DynamoDB の役割を理解する
+            action: DynamoDB の特徴を確認し、RDS と異なるデータの持ち方や利用シーンを整理する。
+            done_criteria:
+              - DynamoDB の用途を説明できる
+              - RDS との違いを説明できる
+            verification:
+              - DynamoDB が向く場面を 1 つ説明する
+          - label: SubTask
+            title: VPCについて学ぶ
+            summary: VPC の役割を理解する
+            action: VPC の構成図を見て、AWS 内に閉じたネットワーク空間を作る意味を整理する。
+            done_criteria:
+              - VPC の役割を説明できる
+              - VPC が必要な理由を説明できる
+            verification:
+              - VPC の基本構成を図や文章で説明する
+          - label: SubTask
+            title: サブネットについて学ぶ
+            summary: サブネットの役割を理解する
+            action: パブリックサブネットとプライベートサブネットの例を見て、分割する理由を整理する。
+            done_criteria:
+              - サブネットの役割を説明できる
+              - 分割の基本意図を説明できる
+            verification:
+              - サブネット分割の基本例を説明する
+          - label: SubTask
+            title: セキュリティグループについて学ぶ
+            summary: セキュリティグループの役割を理解する
+            action: セキュリティグループの inbound と outbound の設定例を見て、通信制御の考え方を整理する。
+            done_criteria:
+              - セキュリティグループの用途を説明できる
+              - 基本的な制御の考え方を説明できる
+            verification:
+              - 通信許可設定の基本を 1 例挙げて説明する
+      - label: Task
+        title: AWSのセキュリティと運用を学ぶ
+        summary: IAM、CloudWatch、CloudFormation など運用面の基本を理解する
+        objective: AWS のセキュリティ設定と運用監視の基本を説明できるようにする。
+        work_details:
+          - IAM の基本を学ぶ
+          - CloudWatch の役割を学ぶ
+          - IaC の入り口として CloudFormation の概要を学ぶ
+        done_criteria:
+          - IAM の重要性を説明できる
+          - CloudWatch の監視用途を説明できる
+          - CloudFormation の役割を説明できる
+        dependencies:
+          - AWSのコンピュートとストレージを学ぶ
+          - AWSのデータベースとネットワークを学ぶ
+        test_points:
+          - 最低限必要な権限管理と監視の考え方を説明できる
+        children:
+          - label: SubTask
+            title: IAMについて学ぶ
+            summary: IAM の基本概念を理解する
+            action: IAM のユーザー、ロール、ポリシーの関係図を見て、最小権限の考え方を整理する。
+            done_criteria:
+              - IAM の主要要素を説明できる
+              - 最小権限の考え方を説明できる
+            verification:
+              - 最小権限の考え方を具体例で説明する
+          - label: SubTask
+            title: CloudWatchについて学ぶ
+            summary: CloudWatch の役割を理解する
+            action: CloudWatch の画面例を見て、ログ、メトリクス、アラームで何を見られるかを整理する。
+            done_criteria:
+              - CloudWatch の用途を説明できる
+              - 監視の基本観点を説明できる
+            verification:
+              - 監視項目の例を 2 つ以上説明する
+          - label: SubTask
+            title: CloudFormationについて学ぶ
+            summary: CloudFormation の役割を理解する
+            action: CloudFormation テンプレートの例を見て、手作業ではなくコードで構成管理する意味を整理する。
+            done_criteria:
+              - CloudFormation の役割を説明できる
+              - IaC の基本的な利点を説明できる
+            verification:
+              - 手動構築と IaC の違いを説明する
+
+  - label: Epic
+    title: Dockerについて
+    summary: Docker の基礎から基本操作までを理解するための学習エピック
+    objective: Docker の基本概念、主要操作、Compose の基礎を理解し、開発環境の説明についていける状態を目指す。
+    background: 開発環境や検証環境で Docker を使う現場が多く、基本を知っていると立ち上がりが早くなる。
+    scope:
+      - Docker の基本概念を理解する
+      - Dockerfile とイメージ作成を学ぶ
+      - コンテナ実行と Compose の基本を学ぶ
+    out_of_scope:
+      - Kubernetes の詳細運用
+      - 本番向けの高度なコンテナ基盤設計
+    completion_criteria:
+      - Docker の基本用語を説明できる
+      - Dockerfile の基本的な読み書きができる
+      - Compose の役割を説明できる
+    risks:
+      - イメージ、コンテナ、ボリューム、ネットワークの違いが混同される可能性がある
+    dependencies:
+      - Linux コマンドと基本的なアプリ実行の知識
+    children:
+      - label: Task
+        title: Dockerの基本概念を学ぶ
+        summary: コンテナ技術と Docker の基本用語を理解する
+        objective: イメージ、コンテナ、レジストリ、ボリューム、ネットワークの意味を基礎レベルで説明できるようにする。
+        work_details:
+          - Docker の役割を学ぶ
+          - イメージとコンテナの違いを学ぶ
+          - レジストリ、ボリューム、ネットワークの役割を学ぶ
+        done_criteria:
+          - イメージとコンテナの違いを説明できる
+          - ボリュームとネットワークの役割を説明できる
+          - レジストリの役割を説明できる
+        dependencies:
+          - Epic: Dockerについて
+        test_points:
+          - 主要用語を整理して説明できる
+        children:
+          - label: SubTask
+            title: Dockerの役割について学ぶ
+            summary: Docker の位置づけを理解する
+            action: ローカル環境差異で困る例を挙げたうえで、Docker が実行環境をそろえる仕組みを整理する。
+            done_criteria:
+              - Docker の目的を説明できる
+              - 仮想マシンとの大まかな違いを説明できる
+            verification:
+              - Docker を使うメリットを 2 つ以上説明する
+          - label: SubTask
+            title: イメージについて学ぶ
+            summary: イメージの役割を理解する
+            action: 既存の Docker image の例を見て、イメージが実行環境のひな型であることを整理する。
+            done_criteria:
+              - イメージの意味を説明できる
+              - イメージの用途を説明できる
+            verification:
+              - イメージが何を含むかを説明する
+          - label: SubTask
+            title: コンテナについて学ぶ
+            summary: コンテナの役割を理解する
+            action: イメージから起動したコンテナの例を見て、実行中の実体としての役割を整理する。
+            done_criteria:
+              - コンテナの意味を説明できる
+              - イメージとの違いを説明できる
+            verification:
+              - イメージとコンテナの違いを 2 行以上で説明する
+          - label: SubTask
+            title: レジストリについて学ぶ
+            summary: レジストリの役割を理解する
+            action: Docker Hub などの画面例を見て、イメージの保存、共有、取得の流れを整理する。
+            done_criteria:
+              - レジストリの用途を説明できる
+              - イメージ共有の流れを説明できる
+            verification:
+              - pull と push の流れを含めて説明する
+          - label: SubTask
+            title: ボリュームについて学ぶ
+            summary: ボリュームの役割を理解する
+            action: コンテナを削除すると内部データが失われる例を想定し、ボリュームで永続化する意味を整理する。
+            done_criteria:
+              - ボリュームの役割を説明できる
+              - 永続化が必要な理由を説明できる
+            verification:
+              - ボリュームが必要な場面を 1 つ説明する
+          - label: SubTask
+            title: ネットワークについて学ぶ
+            summary: ネットワークの役割を理解する
+            action: 複数コンテナが通信する構成例を見て、Docker ネットワークが必要な理由を整理する。
+            done_criteria:
+              - ネットワークの役割を説明できる
+              - コンテナ接続の基本を説明できる
+            verification:
+              - ネットワークが必要な場面を 1 つ説明する
+      - label: Task
+        title: Windows PCでDocker学習環境を構築する
+        summary: Windows PC で Docker を学ぶための実行環境を整える
+        objective: Docker Desktop と前提機能を導入し、サンプルコンテナを起動できる状態を作る。
+        work_details:
+          - Docker Desktop の前提条件を確認する
+          - Docker Desktop をインストールする
+          - Docker コマンドの動作確認を行う
+          - サンプルコンテナを起動する
+        done_criteria:
+          - Docker Desktop を起動できる
+          - docker コマンドを実行できる
+          - サンプルコンテナを起動できる
+        dependencies:
+          - Epic: Dockerについて
+        test_points:
+          - Windows で Docker を使い始める手順を説明できる
+        children:
+          - label: SubTask
+            title: Docker Desktopの前提条件を確認する
+            summary: Docker Desktop 導入前の確認を行う
+            action: Windows のバージョン、WSL2、仮想化設定など、Docker Desktop の前提条件を確認する。
+            done_criteria:
+              - 前提条件を確認できる
+              - 不足している条件を把握できる
+            verification:
+              - 確認した前提条件と結果を記録する
+          - label: SubTask
+            title: Docker Desktopをインストールする
+            summary: Windows で Docker を使えるようにする
+            action: Docker Desktop をインストールし、アプリが正常に起動することを確認する。
+            done_criteria:
+              - Docker Desktop をインストールできる
+              - Docker Desktop を起動できる
+            verification:
+              - 起動後の状態を確認して記録する
+          - label: SubTask
+            title: Dockerコマンドの動作確認を行う
+            summary: CLI から Docker を使えることを確認する
+            action: docker version と docker info を実行し、CLI から Docker Engine に接続できることを確認する。
+            done_criteria:
+              - docker version を実行できる
+              - docker info を確認できる
+            verification:
+              - 実行したコマンドと結果を記録する
+          - label: SubTask
+            title: サンプルコンテナを起動する
+            summary: Docker 環境でコンテナ起動を確認する
+            action: hello-world などのサンプルイメージを実行し、コンテナが正常に起動することを確認する。
+            done_criteria:
+              - サンプルコンテナを起動できる
+              - 実行結果を確認できる
+            verification:
+              - サンプルコンテナの実行結果を記録する
+      - label: Task
+        title: Dockerfileとイメージ作成を学ぶ
+        summary: Dockerfile を使ったイメージ作成の基本を理解する
+        objective: Dockerfile の基本命令を理解し、何をしているファイルか説明できるようにする。
+        work_details:
+          - Dockerfile の基本命令を学ぶ
+          - build の流れを学ぶ
+          - レイヤーとキャッシュの考え方を学ぶ
+        done_criteria:
+          - Dockerfile の主要命令を説明できる
+          - build の流れを説明できる
+          - レイヤーとキャッシュの基本を説明できる
+        dependencies:
+          - Dockerの基本概念を学ぶ
+        test_points:
+          - 簡単な Dockerfile を読んで意図を説明できる
+        children:
+          - label: SubTask
+            title: Dockerfileの基本命令を学ぶ
+            summary: Dockerfile の主要命令を理解する
+            action: 簡単な Dockerfile を 1 つ読み、FROM、RUN、COPY、WORKDIR、CMD が何をしているか 1 行ずつ説明する。
+            done_criteria:
+              - 主要命令の用途を説明できる
+              - Dockerfile の流れを説明できる
+            verification:
+              - Dockerfile を上から順に読んで説明する
+          - label: SubTask
+            title: buildについて学ぶ
+            summary: build の流れを理解する
+            action: docker build の流れを調べ、Dockerfile 読み込みからイメージ作成までの手順を整理する。
+            done_criteria:
+              - build の流れを説明できる
+              - build 失敗時の基本確認点を説明できる
+            verification:
+              - build の手順を 3 ステップ以上で説明する
+          - label: SubTask
+            title: レイヤーについて学ぶ
+            summary: レイヤー構造の基本を理解する
+            action: Docker image が命令ごとに積み重なるイメージを見て、レイヤー構造の考え方を整理する。
+            done_criteria:
+              - レイヤーの基本を説明できる
+              - レイヤーが分かれる理由を説明できる
+            verification:
+              - レイヤーが分かれる理由を説明する
+          - label: SubTask
+            title: キャッシュについて学ぶ
+            summary: ビルドキャッシュの基本を理解する
+            action: 同じ Dockerfile を再 build したときのキャッシュ利用イメージを調べ、再利用される条件を整理する。
+            done_criteria:
+              - キャッシュが効く理由を説明できる
+              - build 最適化との関係を説明できる
+            verification:
+              - キャッシュを効かせやすい書き方の考え方を説明する
+      - label: Task
+        title: Dockerの基本操作を学ぶ
+        summary: コンテナ実行と日常的な Docker 操作を学ぶ
+        objective: run、ps、logs、exec などの基本操作を説明し、場面に応じた用途を理解する。
+        work_details:
+          - コンテナ起動の基本を学ぶ
+          - 状態確認やログ確認を学ぶ
+          - コンテナ内操作の基本を学ぶ
+        done_criteria:
+          - 基本コマンドの用途を説明できる
+          - コンテナの状態確認ができる
+          - コンテナ内確認の基本操作を説明できる
+        dependencies:
+          - Dockerfileとイメージ作成を学ぶ
+        test_points:
+          - 日常的な運用コマンドを整理できる
+        children:
+          - label: SubTask
+            title: runについて学ぶ
+            summary: コンテナ起動の基本を理解する
+            action: docker run の基本例を見て、イメージ指定、ポート公開、バックグラウンド実行などの基本を整理する。
+            done_criteria:
+              - run の用途を説明できる
+              - 基本的な起動方法を説明できる
+            verification:
+              - run で起動する流れを順番に説明する
+          - label: SubTask
+            title: psについて学ぶ
+            summary: 状態確認の基本を理解する
+            action: docker ps の出力例を見て、コンテナ ID、STATUS、PORTS などの見方を整理する。
+            done_criteria:
+              - ps の用途を説明できる
+              - 状態確認の基本を説明できる
+            verification:
+              - ps の出力でどこを見るか説明する
+          - label: SubTask
+            title: logsについて学ぶ
+            summary: ログ確認の基本を理解する
+            action: docker logs の出力例を見て、起動失敗やアプリエラーの確認にどう使うかを整理する。
+            done_criteria:
+              - logs の用途を説明できる
+              - ログ確認の観点を説明できる
+            verification:
+              - logs で確認したいポイントを 2 つ説明する
+          - label: SubTask
+            title: execについて学ぶ
+            summary: コンテナ内操作の基本を理解する
+            action: docker exec の例を見て、コンテナ内で設定ファイル確認やコマンド実行をする流れを整理する。
+            done_criteria:
+              - exec の用途を説明できる
+              - コンテナ内確認の基本を説明できる
+            verification:
+              - exec を使う場面を 1 つ例示する
+      - label: Task
+        title: Docker Composeを学ぶ
+        summary: 複数コンテナ構成と Compose の基本を学ぶ
+        objective: Compose を使った複数サービス定義と起動の基本を入門レベルで説明できるようにする。
+        work_details:
+          - Docker Compose の役割を学ぶ
+          - compose.yml の基本要素を学ぶ
+          - 複数サービス構成の考え方を学ぶ
+        done_criteria:
+          - Compose の用途を説明できる
+          - compose.yml の基本要素を説明できる
+          - 複数サービス構成の基本を説明できる
+        dependencies:
+          - Dockerの基本操作を学ぶ
+        test_points:
+          - 複数コンテナ開発の流れを説明できる
+        children:
+          - label: SubTask
+            title: Docker Composeの役割を学ぶ
+            summary: Compose の位置づけを理解する
+            action: Web と DB を一緒に起動する例を見て、Compose で複数サービスをまとめる意味を整理する。
+            done_criteria:
+              - Compose の用途を説明できる
+              - 単一コンテナ実行との差を説明できる
+            verification:
+              - Compose を使う理由を 2 つ説明する
+          - label: SubTask
+            title: compose.ymlの基本要素を学ぶ
+            summary: compose.yml の構成を理解する
+            action: compose.yml の例を見て、services、ports、volumes、environment が何を表すかを項目ごとに整理する。
+            done_criteria:
+              - 基本要素の用途を説明できる
+              - 複数サービス定義の基本を説明できる
+            verification:
+              - 最低限の compose.yml の各項目を説明する
+          - label: SubTask
+            title: 複数コンテナ構成の考え方を学ぶ
+            summary: 複数サービス連携の基本を理解する
+            action: Web、API、DB の 3 層構成例を見て、各コンテナの役割と接続関係を整理する。
+            done_criteria:
+              - 複数サービス構成を説明できる
+              - サービス間接続の基本を説明できる
+            verification:
+              - 典型的な 3 層構成を説明する
+
+  - label: Epic
+    title: Kongについて
+    summary: Kong Gateway と API Gateway の基本を理解するための学習エピック
+    objective: Kong の構成要素、ルーティング、プラグイン、運用の基本を理解する。
+    background: API Gateway は最初は難しく見えやすいため、まずは全体像と役割をつかむことを重視する。
+    scope:
+      - API Gateway の基本概念を理解する
+      - Kong の主要構成要素を学ぶ
+      - プラグインと運用の基礎を学ぶ
+    out_of_scope:
+      - Kong Enterprise の詳細機能
+      - 大規模環境での高度なチューニング
+    completion_criteria:
+      - Kong の基本構成を説明できる
+      - Route、Service、Plugin の関係を説明できる
+      - 認証や制御の基本的な考え方を説明できる
+    risks:
+      - API Gateway の責務とアプリケーション本体の責務を混同する可能性がある
+    dependencies:
+      - HTTP と REST API の基本知識
+    children:
+      - label: Task
+        title: API GatewayとKongの基本概念を学ぶ
+        summary: API Gateway の役割と Kong の位置づけを理解する
+        objective: Kong がどのような問題を解決するかを入門レベルで説明できるようにする。
+        work_details:
+          - API Gateway の役割を学ぶ
+          - Kong の構成要素の概要を学ぶ
+          - Gateway を導入するメリットを学ぶ
+        done_criteria:
+          - API Gateway の目的を説明できる
+          - Kong の役割を説明できる
+          - リバースプロキシとの違いを説明できる
+        dependencies:
+          - Epic: Kongについて
+        test_points:
+          - リバースプロキシとの違いを説明できる
+        children:
+          - label: SubTask
+            title: API Gatewayの役割について学ぶ
+            summary: API Gateway の基本的な役割を理解する
+            action: API Gateway の利用例を見て、ルーティング、認証、制御、監視をアプリ本体の前段で担うことを整理する。
+            done_criteria:
+              - API Gateway の役割を説明できる
+              - 導入メリットを説明できる
+            verification:
+              - API Gateway が必要な場面を 2 つ説明する
+          - label: SubTask
+            title: Kongの主要構成要素を学ぶ
+            summary: Kong の主要オブジェクトを理解する
+            action: Kong の構成図を見て、Service、Route、Consumer、Plugin がどこに位置するかを書き出して整理する。
+            done_criteria:
+              - Service と Route を説明できる
+              - Consumer と Plugin を説明できる
+            verification:
+              - 主要構成要素の関係を図または文章で説明する
+          - label: SubTask
+            title: リバースプロキシとの差分を学ぶ
+            summary: リバースプロキシとの差分を理解する
+            action: リバースプロキシと API Gateway の役割一覧を作り、共通点と違いを整理する。
+            done_criteria:
+              - リバースプロキシとの違いを説明できる
+              - API Gateway との役割差を説明できる
+            verification:
+              - 共通点と違いを 1 つずつ説明する
+          - label: SubTask
+            title: Kongの強みを学ぶ
+            summary: Kong の強みを理解する
+            action: Kong の特徴一覧を見て、プラグイン拡張、管理しやすさ、API 制御のしやすさなどの強みを整理する。
+            done_criteria:
+              - Kong の強みを説明できる
+              - 採用メリットを説明できる
+            verification:
+              - Kong を選ぶ理由を 2 つ説明する
+      - label: Task
+        title: Windows PCでKong学習環境を構築する
+        summary: Windows PC で Kong を学ぶためのローカル実行環境を整える
+        objective: Docker Desktop を前提に、Kong Gateway をローカル起動し、疎通確認まで行える状態を作る。
+        work_details:
+          - Docker 環境を確認する
+          - Kong の起動方法を準備する
+          - Kong コンテナを起動する
+          - ローカルから疎通確認する
+        done_criteria:
+          - Windows PC で Kong を起動できる
+          - Kong の疎通確認ができる
+          - 学習用のローカル実行環境を説明できる
+        dependencies:
+          - Epic: Kongについて
+          - Windows PCでDocker学習環境を構築する
+        test_points:
+          - Kong をローカル起動するまでの手順を説明できる
+        children:
+          - label: SubTask
+            title: Docker環境を確認する
+            summary: Kong 起動前に Docker 利用可能な状態か確認する
+            action: Docker Desktop が起動していることを確認し、docker version や docker ps で利用可能な状態か確認する。
+            done_criteria:
+              - Docker が利用可能であることを確認できる
+              - Kong 起動前の前提条件を満たしていることを確認できる
+            verification:
+              - 実行した確認コマンドと結果を記録する
+          - label: SubTask
+            title: Kongコンテナを起動する
+            summary: ローカルで Kong Gateway を起動する
+            action: docker run または compose を使って Kong コンテナを起動し、コンテナ一覧で稼働状態を確認する。
+            done_criteria:
+              - Kong コンテナを起動できる
+              - 稼働状態を確認できる
+            verification:
+              - コンテナ一覧の確認結果を記録する
+          - label: SubTask
+            title: Kongへの疎通確認を行う
+            summary: ローカルの Kong に接続できることを確認する
+            action: curl やブラウザを使って Kong の管理ポートまたは公開ポートへアクセスし、レスポンスを確認する。
+            done_criteria:
+              - Kong へアクセスできる
+              - レスポンス内容を確認できる
+            verification:
+              - 確認した URL とレスポンス内容を記録する
+      - label: Task
+        title: Kongのルーティングを学ぶ
+        summary: Kong の Service と Route を中心にルーティングの基本を理解する
+        objective: Kong で API の流れを制御する基本設定を、まずは概要として説明できるようにする。
+        work_details:
+          - Service と Route の関係を学ぶ
+          - リクエストフローを学ぶ
+          - ルーティング条件の基本を学ぶ
+        done_criteria:
+          - Service と Route の関係を説明できる
+          - 基本的なリクエストフローを説明できる
+          - ルーティング条件の基本を説明できる
+        dependencies:
+          - API GatewayとKongの基本概念を学ぶ
+        test_points:
+          - API 公開時の基本設定を説明できる
+        children:
+          - label: SubTask
+            title: Serviceについて学ぶ
+            summary: Service の役割を理解する
+            action: Kong の Service 設定例を見て、どの upstream に転送するかを定義する役割を整理する。
+            done_criteria:
+              - Service の役割を説明できる
+              - upstream との関係を説明できる
+            verification:
+              - Service が必要な理由を説明する
+          - label: SubTask
+            title: Routeについて学ぶ
+            summary: Route の役割を理解する
+            action: Route 設定例を見て、path、host、method の条件でリクエストを振り分ける流れを整理する。
+            done_criteria:
+              - Route の役割を説明できる
+              - 基本的なマッチ条件を説明できる
+            verification:
+              - Route の条件設定例を 1 つ説明する
+          - label: SubTask
+            title: リクエストフローを学ぶ
+            summary: Kong におけるリクエストの流れを理解する
+            action: クライアント、Kong、upstream API の 3 要素でリクエストが流れる順番を図解するつもりで整理する。
+            done_criteria:
+              - リクエストフローを説明できる
+              - Route と Service の連携を説明できる
+            verification:
+              - リクエストの流れを 3 段階以上で説明する
+      - label: Task
+        title: Kongのプラグインを学ぶ
+        summary: 認証や制御を担う Kong プラグインの基本を理解する
+        objective: 代表的な認証系、制御系プラグインの役割を概要レベルで説明できるようにする。
+        work_details:
+          - 認証系プラグインを学ぶ
+          - レート制限などの制御系プラグインを学ぶ
+          - Plugin 適用の考え方を学ぶ
+        done_criteria:
+          - 主要プラグインの用途を説明できる
+          - Plugin 適用単位を説明できる
+          - API 保護の基本方針を説明できる
+        dependencies:
+          - Kongのルーティングを学ぶ
+        test_points:
+          - API 保護の基本構成を説明できる
+        children:
+          - label: SubTask
+            title: 認証系プラグインについて学ぶ
+            summary: 認証系プラグインの役割を理解する
+            action: Key Auth と JWT の概要を見て、どのように API へのアクセス制御を行うかを整理する。
+            done_criteria:
+              - 認証系プラグインの用途を説明できる
+              - 代表例を説明できる
+            verification:
+              - 認証系プラグインを使う理由を説明する
+          - label: SubTask
+            title: レート制限プラグインについて学ぶ
+            summary: 制御系プラグインの役割を理解する
+            action: Rate Limiting の利用例を見て、過剰アクセスを防ぐ仕組みと目的を整理する。
+            done_criteria:
+              - 制御系プラグインの用途を説明できる
+              - レート制限の必要性を説明できる
+            verification:
+              - レート制限が必要な場面を 1 つ説明する
+          - label: SubTask
+            title: Plugin適用単位について学ぶ
+            summary: Plugin の適用単位を理解する
+            action: Plugin を Global、Service、Route、Consumer のどこに付けるかの例を見て、適用単位ごとの考え方を整理する。
+            done_criteria:
+              - Plugin の適用単位を説明できる
+              - 適用設計の基本を説明できる
+            verification:
+              - 適用単位の違いを例で説明する
+      - label: Task
+        title: Kongの導入と運用の基礎を学ぶ
+        summary: Kong の導入方法と基本的な運用観点を理解する
+        objective: DB-less モード、設定管理、ログや監視の基本を説明できるようにする。
+        work_details:
+          - Kong の導入パターンを学ぶ
+          - DB-less モードの考え方を学ぶ
+          - ログと監視の基本を学ぶ
+        done_criteria:
+          - 導入パターンの違いを説明できる
+          - DB-less モードの特徴を説明できる
+          - 基本的な運用観点を説明できる
+        dependencies:
+          - Kongのプラグインを学ぶ
+        test_points:
+          - 小規模導入の基本設計を説明できる
+        children:
+          - label: SubTask
+            title: Kongの導入パターンを学ぶ
+            summary: 基本的な導入パターンを理解する
+            action: ローカル検証、コンテナ利用、DB あり構成の 3 パターンを並べて、準備のしやすさと用途の違いを整理する。
+            done_criteria:
+              - 導入パターンの違いを説明できる
+              - 小規模導入の基本を説明できる
+            verification:
+              - 学習用途で選びやすい導入方式を説明する
+          - label: SubTask
+            title: DB-lessモードについて学ぶ
+            summary: DB-less モードの特徴を理解する
+            action: DB-less モードの設定ファイル例を見て、設定をファイルで管理する流れとメリット、制約を整理する。
+            done_criteria:
+              - DB-less モードの特徴を説明できる
+              - 利用シーンを説明できる
+            verification:
+              - DB あり構成との違いを 2 点説明する
+          - label: SubTask
+            title: Kongのログの基礎を学ぶ
+            summary: Kong のログ運用の基礎を理解する
+            action: アクセスログやエラーログの例を見て、ログから何を読み取るか、障害調査の入口としてどう使うかを整理する。
+            done_criteria:
+              - ログ確認の目的を説明できる
+              - 障害調査でログを見る理由を説明できる
+            verification:
+              - ログ確認で最初に見るポイントを 2 つ説明する
+          - label: SubTask
+            title: Kongの監視の基礎を学ぶ
+            summary: Kong の監視の基礎を理解する
+            action: レイテンシ、エラー率、リクエスト数などの例を見て、Kong で監視したい観点を整理する。
+            done_criteria:
+              - 監視の基本観点を説明できる
+              - 監視が必要な理由を説明できる
+            verification:
+              - 監視項目を 3 つ挙げて説明する
